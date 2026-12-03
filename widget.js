@@ -16,7 +16,7 @@
   const THEMES = {
     sunny: { // OG THEME
       bg: "linear-gradient(135deg, #ffe7a3, #ffc1d6)",
-      fg: "#3b2a3f"
+      fg: "#3b2a3f",
     },
     shadow: {
       bg: "linear-gradient(135deg, #434342, #222121)",
