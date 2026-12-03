@@ -12,6 +12,35 @@
     "320x50": { w: 320, h: 50, font: 15 },
   };
 
+
+  const THEMES = {
+    sunny: { // OG THEME
+      bg: "linear-gradient(135deg, #ffe7a3, #ffc1d6)",
+      fg: "#3b2a3f"
+    },
+    shadow: {
+      bg: "linear-gradient(135deg, #434342, #222121)",
+      fg: "#cfcfcf",
+    },
+    midnight: {
+      bg: "linear-gradient(135deg, #2a055a, #000862)",
+      fg: "#cac792",
+    },
+    ocean: {
+      bg: "linear-gradient(135deg, #50a7f3, #00c2f8)",
+      fg: "#184222",
+    },
+    forest: {
+      bg: "linear-gradient(135deg, #115629, #579f00)",
+      fg: "#e5b487",
+    },
+    edgy: {
+      bg: "linear-gradient(135deg, #000000, #151515)",
+      fg: "#e21f1f",
+    },
+
+  };
+
   // Lives inside Shadow DOM, so the host page's CSS can't touch it (and ours can't leak out)
   const STYLE = `
     :host { display: inline-block; }
@@ -24,8 +53,8 @@
       justify-content: center;
       padding: 8px 14px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #ffe7a3, #ffc1d6);
-      color: #3b2a3f;
+      background: var(--bg);
+      color: var(--fg);
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       font-weight: 600;
       text-align: center;
@@ -43,6 +72,12 @@
       font-size: 9px; font-weight: 500; opacity: .55;
     }
   `;
+
+  function applyTheme(box, name){
+    const theme = THEMES[name] || THEMES.sunny;     //find the theme, or default sunny
+    box.style.setProperty("--bg", theme.bg);
+    box.style.setProperty("--fg", theme.fg);
+  }
 
   // Shrink the text until it fits the box (long phrases in the small banner)
   function fitText(box, msg) {
@@ -85,9 +120,10 @@
       <style>${STYLE}</style>
       <div class="box" style="width:${size.w}px;height:${size.h}px;font-size:${size.font}px">
         <span class="msg">Hello, Internet :)</span>
-        <span class="tag">jmhappy</span>
+        <span class="tag">Smiling Phrases</span>
       </div>`;
     const box = root.querySelector(".box");
+    const theme = THEMES[el.dataset.theme] || THEMES["sunny"];
 
     try {
       const res = await fetch(API, { cache: "no-store" });
@@ -100,5 +136,5 @@
     }
   }
 
-  document.querySelectorAll(".jmhappy").forEach(fill);
+  document.querySelectorAll(".smiling-phrases").forEach(fill);
 })();
