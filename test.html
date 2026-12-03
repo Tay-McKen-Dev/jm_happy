@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>jmhappy widget test</title>
+    <style>
+      /* Deliberately ugly host styles: the widget should ignore all of this */
+      body { font-family: Georgia, serif; background: #1d1d26; color: #eee; padding: 24px; }
+      div { border: 3px dashed lime; color: red !important; font-size: 40px; }
+      h2 { margin-top: 32px; font-size: 16px; }
+    </style>
+  </head>
+  <body>
+    <h1>Widget test page</h1>
+
+    <h2>300×250 medium rectangle</h2>
+    <div class="jmhappy" data-size="300x250"></div>
+
+    <h2>728×90 leaderboard</h2>
+    <div class="jmhappy" data-size="728x90"></div>
+
+    <h2>320×50 mobile banner</h2>
+    <div class="jmhappy" data-size="320x50"></div>
+
+    <script src="/widget.js" async></script>
+  </body>
+</html>
