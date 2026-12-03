@@ -123,8 +123,8 @@
         <span class="tag">Smiling Phrases</span>
       </div>`;
     const box = root.querySelector(".box");
-    const theme = THEMES[el.dataset.theme] || THEMES["sunny"];
-
+    applyTheme(box, el.dataset.theme);
+    
     try {
       const res = await fetch(API, { cache: "no-store" });
       if (!res.ok) return; // keep the friendly fallback
